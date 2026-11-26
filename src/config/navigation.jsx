@@ -9,10 +9,11 @@ import WidgetsRounded from '@mui/icons-material/WidgetsRounded';
 import PersonRounded from '@mui/icons-material/PersonRounded';
 import SettingsRounded from '@mui/icons-material/SettingsRounded';
 import LockRounded from '@mui/icons-material/LockRounded';
+import NotificationsRounded from '@mui/icons-material/NotificationsRounded';
 
 /**
  * Sidebar menu. Add a page: create it, add a <Route> in App.jsx, add an entry here.
- * `children` creates a collapsible group; `badge` shows a counter.
+ * `children` creates a collapsible group; `badge` shows a counter (use 'unread' for the live notification count).
  */
 const navigation = [
   {
@@ -52,6 +53,7 @@ const navigation = [
     heading: 'Account',
     items: [
       { label: 'Profile', path: '/profile', icon: <PersonRounded /> },
+      { label: 'Notifications', path: '/notifications', icon: <NotificationsRounded />, badge: 'unread' },
       { label: 'Settings', path: '/settings', icon: <SettingsRounded /> },
     ],
   },

@@ -17,6 +17,7 @@ import RocketLaunchRounded from '@mui/icons-material/RocketLaunchRounded';
 import navigation from '@/config/navigation';
 import { layout } from '@/theme/tokens';
 import Logo from '@/components/common/Logo';
+import { useInbox } from '@/context/InboxContext';
 
 const itemSx = (t) => ({
   minHeight: 44,
@@ -55,6 +56,8 @@ function Badge({ count }) {
 
 function NavItem({ item, collapsed, onNavigate }) {
   const { pathname } = useLocation();
+  const { unreadCount } = useInbox();
+  const badge = item.badge === 'unread' ? unreadCount : item.badge;
   const childActive = item.children?.some((c) => pathname.startsWith(c.path));
   const [open, setOpen] = useState(childActive);
 
@@ -110,7 +113,7 @@ function NavItem({ item, collapsed, onNavigate }) {
       >
         <ListItemIcon sx={collapsed ? { minWidth: '0 !important' } : undefined}>{item.icon}</ListItemIcon>
         {!collapsed && <ListItemText primary={item.label} />}
-        {!collapsed && item.badge && <Badge count={item.badge} />}
+        {!collapsed && badge > 0 && <Badge count={badge} />}
       </ListItemButton>
     </Tooltip>
   );

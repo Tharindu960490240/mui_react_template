@@ -26,32 +26,34 @@ import NotificationsNoneRounded from '@mui/icons-material/NotificationsNoneRound
 import PersonOutlineRounded from '@mui/icons-material/PersonOutlineRounded';
 import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import LogoutRounded from '@mui/icons-material/LogoutRounded';
-import CheckCircleRounded from '@mui/icons-material/CheckCircleRounded';
-import WarningAmberRounded from '@mui/icons-material/WarningAmberRounded';
-import InfoRounded from '@mui/icons-material/InfoRounded';
-import ErrorRounded from '@mui/icons-material/ErrorRounded';
 import { useSettings } from '@/context/SettingsContext';
-import { currentUser, notifications as initialNotifications } from '@/data/mock';
+import { currentUser } from '@/data/mock';
+import { useInbox } from '@/context/InboxContext';
+import NotificationItem from '@/components/common/NotificationItem';
 import UserAvatar from '@/components/common/UserAvatar';
 import { layout } from '@/theme/tokens';
 
-const typeIcon = {
-  success: <CheckCircleRounded fontSize="small" />,
-  warning: <WarningAmberRounded fontSize="small" />,
-  info: <InfoRounded fontSize="small" />,
-  error: <ErrorRounded fontSize="small" />,
-};
+const PREVIEW_COUNT = 5;
 
 function NotificationsButton() {
+  const navigate = useNavigate();
+  const { items, unreadCount, markRead, markAllRead } = useInbox();
   const [anchor, setAnchor] = useState(null);
-  const [items, setItems] = useState(initialNotifications);
-  const unread = items.filter((n) => n.unread).length;
+  const preview = items.slice(0, PREVIEW_COUNT);
+
+  const open = (n) => {
+    markRead(n.id);
+    if (n.link) {
+      setAnchor(null);
+      navigate(n.link);
+    }
+  };
 
   return (
     <>
       <Tooltip title="Notifications">
-        <IconButton onClick={(e) => setAnchor(e.currentTarget)} aria-label={`${unread} unread notifications`}>
-          <Badge badgeContent={unread} color="error">
+        <IconButton onClick={(e) => setAnchor(e.currentTarget)} aria-label={`${unreadCount} unread notifications`}>
+          <Badge badgeContent={unreadCount} color="error">
             <NotificationsNoneRounded />
           </Badge>
         </IconButton>
@@ -62,7 +64,7 @@ function NotificationsButton() {
         onClose={() => setAnchor(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        slotProps={{ paper: { sx: { width: 360, maxWidth: 'calc(100vw - 32px)', mt: 1 } } }}
+        slotProps={{ paper: { sx: { width: 380, maxWidth: 'calc(100vw - 32px)', mt: 1 } } }}
       >
         <Box sx={{ px: 2.5, py: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box>
@@ -70,61 +72,47 @@ function NotificationsButton() {
               Notifications
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              You have {unread} unread messages
+              {unreadCount ? `You have ${unreadCount} unread` : 'You’re all caught up'}
             </Typography>
           </Box>
-          <Button size="small" onClick={() => setItems((n) => n.map((x) => ({ ...x, unread: false })))}>
+          <Button size="small" onClick={markAllRead} disabled={!unreadCount}>
             Mark all read
           </Button>
         </Box>
         <Divider />
-        <List disablePadding sx={{ maxHeight: 400, overflowY: 'auto' }}>
-        {items.map((n) => (
-          <ListItemButton
-            key={n.id}
-            onClick={() => setItems((all) => all.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))}
-            sx={(t) => ({
-              alignItems: 'flex-start',
-              borderRadius: 0,
-              gap: 1.5,
-              py: 1.5,
-              px: 2.5,
-              whiteSpace: 'normal',
-              bgcolor: n.unread ? alpha(t.palette.primary.main, 0.04) : 'transparent',
-            })}
-          >
-            <Box
-              sx={(t) => ({
-                width: 36,
-                height: 36,
-                flex: 'none',
-                borderRadius: '50%',
-                display: 'grid',
-                placeItems: 'center',
-                color: `${n.type}.main`,
-                bgcolor: alpha(t.palette[n.type].main, 0.12),
-              })}
-            >
-              {typeIcon[n.type]}
-            </Box>
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Typography variant="subtitle2">{n.title}</Typography>
-              <Typography variant="body2" color="text.secondary">
-                {n.body}
-              </Typography>
-            </Box>
-            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 1 }}>
-              <Typography variant="caption" color="text.disabled">
-                {n.time}
-              </Typography>
-              {n.unread && <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'primary.main' }} />}
-            </Box>
-          </ListItemButton>
-        ))}
-        </List>
+        {preview.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" sx={{ p: 4, textAlign: 'center' }}>
+            No notifications
+          </Typography>
+        ) : (
+          <List disablePadding sx={{ maxHeight: 400, overflowY: 'auto' }}>
+            {preview.map((n) => (
+              <ListItemButton
+                key={n.id}
+                onClick={() => open(n)}
+                sx={(t) => ({
+                  py: 1.5,
+                  px: 2.5,
+                  borderRadius: 0,
+                  bgcolor: n.unread ? alpha(t.palette.primary.main, 0.04) : 'transparent',
+                })}
+              >
+                <NotificationItem item={n} />
+              </ListItemButton>
+            ))}
+          </List>
+        )}
         <Divider />
         <Box sx={{ p: 1 }}>
-          <Button fullWidth>View all notifications</Button>
+          <Button
+            fullWidth
+            onClick={() => {
+              setAnchor(null);
+              navigate('/notifications');
+            }}
+          >
+            View all notifications{items.length > PREVIEW_COUNT ? ` (${items.length})` : ''}
+          </Button>
         </Box>
       </Popover>
     </>

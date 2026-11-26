@@ -15,6 +15,7 @@ const Kanban = lazy(() => import('@/pages/Kanban'));
 const FormsPage = lazy(() => import('@/pages/FormsPage'));
 const ComponentsPage = lazy(() => import('@/pages/ComponentsPage'));
 const Profile = lazy(() => import('@/pages/Profile'));
+const Notifications = lazy(() => import('@/pages/Notifications'));
 const Settings = lazy(() => import('@/pages/Settings'));
 const Login = lazy(() => import('@/pages/auth/Login'));
 const Register = lazy(() => import('@/pages/auth/Register'));
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="forms" element={<FormsPage />} />
           <Route path="components" element={<ComponentsPage />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="settings" element={<Settings />} />
         </Route>
         <Route path="auth" element={<AuthLayout />}>

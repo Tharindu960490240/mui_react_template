@@ -4,6 +4,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { SettingsProvider, useSettings } from './SettingsContext';
 import { NotificationProvider } from './NotificationContext';
 import { LoaderProvider } from './LoaderContext';
+import { InboxProvider } from './InboxContext';
 import { createAppTheme } from '@/theme';
 
 function ThemedApp({ children }) {
@@ -17,7 +18,9 @@ function ThemedApp({ children }) {
     <ThemeProvider theme={theme}>
       <CssBaseline enableColorScheme />
       <NotificationProvider>
-        <LoaderProvider>{children}</LoaderProvider>
+        <LoaderProvider>
+          <InboxProvider>{children}</InboxProvider>
+        </LoaderProvider>
       </NotificationProvider>
     </ThemeProvider>
   );

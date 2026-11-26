@@ -20,6 +20,7 @@ Requires Node 18+.
 | **Layouts** | Collapsible sidebar (drawer on mobile), sticky blurred top bar, footer, split-screen auth layout |
 | **Pages** | Dashboard, Analytics, Users (list + details), Products (grid/list), Orders (with detail drawer), Kanban (drag & drop), Forms, Components style guide, Profile, Settings, Sign in, Sign up, Forgot password, 404 |
 | **Password security** | `PasswordField` (show/hide), `PasswordStrength` (5-segment meter + live rules checklist), `ChangePasswordForm` (current/new/confirm with validation) |
+| **Notifications** | Bell popover (latest 5) and a full `/notifications` page: All/Unread tabs, search, category filter, Today/Yesterday/This week groups, mark read/unread, delete, bulk actions, clear all. Both share one list via `useInbox()`, and the sidebar badge stays in sync |
 | **Feedback** | Global toasts via `useNotify()` (icon, title, close button, countdown bar that pauses on hover) and a branded full-screen loader via `useLoader()` |
 | **Data** | `DataTable` with sorting, pagination, row selection, bulk actions, skeleton loading and empty state |
 | **Charts** | Themed `AreaChart`, `BarsChart`, `DonutChart`, `GaugeChart` and sparklines (MUI X Charts) |
@@ -75,6 +76,13 @@ notify('Saved!');                                    // success
 notify('Upload failed', 'error');                    // error | warning | info
 notify('Done', 'success', { title: 'Custom title' });
 ```
+
+**Push an app notification (bell + inbox)**
+```jsx
+const { add } = useInbox();
+add({ title: 'New order', body: 'Emma ordered 2 items', type: 'success', category: 'Orders', link: '/orders' });
+```
+Replace the seed list in `context/InboxContext.jsx` with an API call or websocket when you have a backend.
 
 **Block the screen while saving**
 ```jsx

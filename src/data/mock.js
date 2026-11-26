@@ -135,11 +135,21 @@ export const activities = [
   { id: 5, user: 'Oliver Brown', action: 'requested a refund for', target: '#ORD-48212', time: '5 hr ago', type: 'refund' },
 ];
 
+// `minutesAgo` keeps the dummy data fresh relative to "now"; real data would carry a timestamp.
+const ago = (minutes) => new Date(Date.now() - minutes * 60000).toISOString();
 export const notifications = [
-  { id: 1, title: 'New order received', body: 'Emma Nguyen ordered 2 × Aurora Headphones', time: '2m', unread: true, type: 'success' },
-  { id: 2, title: 'Server load is high', body: 'API latency above 400ms for 5 minutes', time: '25m', unread: true, type: 'warning' },
-  { id: 3, title: 'Weekly report ready', body: 'Your analytics summary for last week is ready', time: '2h', unread: true, type: 'info' },
-  { id: 4, title: 'Payment failed', body: 'Invoice #INV-2041 could not be charged', time: '1d', unread: false, type: 'error' },
+  { id: 1, title: 'New order received', body: 'Emma Nguyen ordered 2 × Aurora Headphones', createdAt: ago(2), unread: true, type: 'success', category: 'Orders', link: '/orders' },
+  { id: 2, title: 'Server load is high', body: 'API latency above 400ms for 5 minutes', createdAt: ago(25), unread: true, type: 'warning', category: 'System' },
+  { id: 3, title: 'Weekly report ready', body: 'Your analytics summary for last week is ready', createdAt: ago(120), unread: true, type: 'info', category: 'Reports', link: '/analytics' },
+  { id: 4, title: 'Noah Patel joined the team', body: 'Noah accepted your invite to Engineering', createdAt: ago(190), unread: false, type: 'info', category: 'Team', link: '/users' },
+  { id: 5, title: 'Low stock alert', body: 'Glide Wireless Mouse has 6 units left', createdAt: ago(300), unread: true, type: 'warning', category: 'Products', link: '/products' },
+  { id: 6, title: 'Payment failed', body: 'Invoice #INV-2041 could not be charged', createdAt: ago(60 * 26), unread: false, type: 'error', category: 'Billing' },
+  { id: 7, title: 'Refund requested', body: 'Oliver Brown requested a refund for #ORD-48212', createdAt: ago(60 * 30), unread: false, type: 'warning', category: 'Orders', link: '/orders' },
+  { id: 8, title: 'Backup completed', body: 'Production database backup finished in 4m 12s', createdAt: ago(60 * 40), unread: false, type: 'success', category: 'System' },
+  { id: 9, title: 'New 5★ review', body: 'Ava Williams reviewed Aurora Wireless Headphones', createdAt: ago(60 * 52), unread: false, type: 'success', category: 'Products', link: '/products' },
+  { id: 10, title: 'Password changed', body: 'Your password was changed from a new device in Sydney', createdAt: ago(60 * 24 * 4), unread: false, type: 'info', category: 'Security', link: '/settings' },
+  { id: 11, title: 'Card expiring soon', body: 'Your Visa ending 4242 expires next month', createdAt: ago(60 * 24 * 6), unread: false, type: 'warning', category: 'Billing' },
+  { id: 12, title: 'Deploy succeeded', body: 'v2.4.0 is live in production', createdAt: ago(60 * 24 * 9), unread: false, type: 'success', category: 'System' },
 ];
 
 export const tasks = {
