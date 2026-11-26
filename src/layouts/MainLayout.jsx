@@ -8,6 +8,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import Sidebar from '@/components/layout/Sidebar';
 import Topbar from '@/components/layout/Topbar';
 import PageLoader from '@/components/common/PageLoader';
+import ErrorBoundary from '@/components/common/ErrorBoundary';
 import { useSettings } from '@/context/SettingsContext';
 
 /** App shell: sidebar + sticky top bar + scrollable content + footer. */
@@ -32,9 +33,11 @@ export default function MainLayout() {
         <Topbar onMenuClick={handleMenu} collapsed={sidebarCollapsed} isDesktop={isDesktop} />
         <Box component="main" sx={{ flex: 1, py: { xs: 3, md: 4 } }}>
           <Container maxWidth="xl" key={pathname} sx={{ animation: 'pageIn .35s ease', '@keyframes pageIn': { from: { opacity: 0, transform: 'translateY(8px)' }, to: { opacity: 1, transform: 'none' } } }}>
-            <Suspense fallback={<PageLoader />}>
-              <Outlet />
-            </Suspense>
+            <ErrorBoundary resetKey={pathname}>
+              <Suspense fallback={<PageLoader />}>
+                <Outlet />
+              </Suspense>
+            </ErrorBoundary>
           </Container>
         </Box>
         <Box component="footer" sx={{ px: { xs: 2, md: 4 }, py: 2.5, borderTop: 1, borderColor: 'divider' }}>

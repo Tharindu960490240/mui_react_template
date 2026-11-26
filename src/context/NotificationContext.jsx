@@ -18,10 +18,12 @@ export function NotificationProvider({ children }) {
     setToast({ open: true, key: Date.now(), message, severity, ...options });
   }, []);
 
+  const { key: _key, ...toastProps } = toast;
+
   return (
     <NotificationContext.Provider value={notify}>
       {children}
-      <Toast key={toast.key} {...toast} onClose={() => setToast((t) => ({ ...t, open: false }))} />
+      <Toast key={toast.key} {...toastProps} onClose={() => setToast((t) => ({ ...t, open: false }))} />
     </NotificationContext.Provider>
   );
 }

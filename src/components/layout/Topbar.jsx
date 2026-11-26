@@ -8,6 +8,8 @@ import Tooltip from '@mui/material/Tooltip';
 import Badge from '@mui/material/Badge';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
@@ -76,12 +78,14 @@ function NotificationsButton() {
           </Button>
         </Box>
         <Divider />
+        <List disablePadding sx={{ maxHeight: 400, overflowY: 'auto' }}>
         {items.map((n) => (
-          <MenuItem
+          <ListItemButton
             key={n.id}
             onClick={() => setItems((all) => all.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))}
             sx={(t) => ({
               alignItems: 'flex-start',
+              borderRadius: 0,
               gap: 1.5,
               py: 1.5,
               px: 2.5,
@@ -115,8 +119,9 @@ function NotificationsButton() {
               </Typography>
               {n.unread && <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'primary.main' }} />}
             </Box>
-          </MenuItem>
+          </ListItemButton>
         ))}
+        </List>
         <Divider />
         <Box sx={{ p: 1 }}>
           <Button fullWidth>View all notifications</Button>
